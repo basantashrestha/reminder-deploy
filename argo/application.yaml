@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: reminder
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/basantashrestha/reminder-deploy
+    targetRevision: HEAD
+    path: .
+    directory:
+      include: '{deployment,service}.yaml'
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: reminder
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
