@@ -20,7 +20,7 @@ spec:
           image: ghcr.io/basantashrestha/reminder:2e19b59 
           ports:
             - name: http
-              containerPort: 8080
+              containerPort: 80
           readinessProbe:
             httpGet:
               path: /
