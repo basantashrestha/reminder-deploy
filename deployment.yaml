@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: ghcr.io/basantashrestha/reminder:703632c
+          image: ghcr.io/basantashrestha/reminder:6d0e1dc
           ports:
             - name: http
               containerPort: 80
